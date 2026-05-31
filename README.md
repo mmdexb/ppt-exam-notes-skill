@@ -1,18 +1,20 @@
 # ppt-exam-notes
 
-Turn lecture `.pptx` courseware into clean, chapter-structured Markdown notes for open-book exams and revision.
+简体中文 | [English](./README.en.md)
 
-This repository packages a Codex skill plus a lightweight Python extractor that reads PowerPoint `.pptx` files through the Office Open XML format, without requiring Microsoft PowerPoint or `python-pptx`.
+把课程 `.pptx` 课件整理成适合开卷考试和复习使用的、按章节分组的 Markdown 笔记。
 
-## What it does
+这个仓库包含一个 Codex skill，以及一个轻量级 Python 提取脚本。脚本直接读取 PowerPoint 的 Office Open XML 结构，不依赖 Microsoft PowerPoint，也不依赖 `python-pptx`。
 
-- Extracts slide text from `.pptx` files into Markdown.
-- Preserves slide boundaries, slide titles, speaker notes, and simple tables.
-- Filters for knowledge-bearing content during the note-rewrite workflow.
-- Reorganizes slide content into chapter-structured Markdown notes.
-- Avoids adding outside explanations, guessed exam points, or image OCR by default.
+## 功能特性
 
-## Repository layout
+- 从 `.pptx` 中提取幻灯片文本并输出为 Markdown
+- 保留页码边界、标题、讲者备注和简单表格
+- 在笔记整理阶段只保留真正有知识含量的内容
+- 将原始课件内容重组为按章节组织的复习笔记
+- 默认不添加课外解释、不猜测考点、不做图片 OCR
+
+## 仓库结构
 
 ```text
 .
@@ -25,23 +27,23 @@ This repository packages a Codex skill plus a lightweight Python extractor that 
     `-- extract_pptx_to_markdown.py
 ```
 
-## Install as a Codex skill
+## 安装为 Codex skill
 
-Clone or copy this repository into your local Codex skills directory as `ppt-exam-notes`:
+把这个仓库克隆或复制到本地 Codex skills 目录，并命名为 `ppt-exam-notes`：
 
 ```powershell
 git clone https://github.com/mmdexb/ppt-exam-notes-skill.git "$HOME/.codex/skills/ppt-exam-notes"
 ```
 
-Or on Windows:
+Windows 示例：
 
 ```powershell
 git clone https://github.com/mmdexb/ppt-exam-notes-skill.git "C:\Users\<you>\.codex\skills\ppt-exam-notes"
 ```
 
-## Use the extractor directly
+## 直接使用提取脚本
 
-Requires Python 3.10+.
+需要 Python 3.10 或更高版本。
 
 ```powershell
 python scripts/extract_pptx_to_markdown.py "C:\path\to\deck.pptx"
@@ -49,31 +51,31 @@ python scripts/extract_pptx_to_markdown.py "C:\path\to\deck.pptx" --output "C:\p
 python scripts/extract_pptx_to_markdown.py "C:\path\to\slides" --recursive
 ```
 
-When a directory is provided, the script writes one `.extracted.md` file next to each `.pptx`.
+如果输入的是目录，脚本会在每个 `.pptx` 文件旁边生成对应的 `.extracted.md` 文件。
 
-## Use inside Codex
+## 在 Codex 中使用
 
-Example prompt:
+示例提示词：
 
 ```text
 Use $ppt-exam-notes to extract these lecture slides and turn them into concise open-book exam notes in Markdown.
 ```
 
-Recommended workflow:
+推荐工作流：
 
-1. Extract the raw slide text with `scripts/extract_pptx_to_markdown.py`.
-2. Read `references/review-note-format.md`.
-3. Detect chapter boundaries.
-4. Rewrite chapter by chapter into clean Markdown notes.
-5. Merge chapter outputs if needed.
+1. 用 `scripts/extract_pptx_to_markdown.py` 先提取原始幻灯片文本。
+2. 阅读 `references/review-note-format.md`。
+3. 识别章节边界。
+4. 按章节逐段整理成干净的 Markdown 笔记。
+5. 如有需要，再合并各章节输出。
 
-## Design principles
+## 设计原则
 
-- Keep only knowledge-bearing content.
-- Preserve original course terminology.
-- Ignore decorative content and images unless explicitly requested.
-- Preserve formulas, commands, enumerations, and meaningful tables.
-- Do not add outside explanations or likely exam tips by default.
+- 只保留课件里真正有知识含量的内容
+- 尽量保留课程原始术语和表达
+- 默认忽略装饰性内容和图片
+- 尽量保留公式、命令、枚举项和有意义的表格
+- 默认不额外补充外部知识或考试技巧
 
 ## License
 
