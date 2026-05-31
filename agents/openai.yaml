@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT Exam Notes"
+  short_description: "Turn PPT courseware into exam-ready Markdown notes"
+  default_prompt: "Use $ppt-exam-notes to extract these lecture slides and turn them into concise open-book exam notes in Markdown."
