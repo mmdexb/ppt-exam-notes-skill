@@ -30,13 +30,13 @@ This repository packages a Codex skill plus a lightweight Python extractor that 
 Clone or copy this repository into your local Codex skills directory as `ppt-exam-notes`:
 
 ```powershell
-git clone https://github.com/<your-name>/ppt-exam-notes.git "$HOME/.codex/skills/ppt-exam-notes"
+git clone https://github.com/mmdexb/ppt-exam-notes-skill.git "$HOME/.codex/skills/ppt-exam-notes"
 ```
 
 Or on Windows:
 
 ```powershell
-git clone https://github.com/<your-name>/ppt-exam-notes.git "C:\Users\<you>\.codex\skills\ppt-exam-notes"
+git clone https://github.com/mmdexb/ppt-exam-notes-skill.git "C:\Users\<you>\.codex\skills\ppt-exam-notes"
 ```
 
 ## Use the extractor directly
